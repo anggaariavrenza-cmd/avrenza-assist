@@ -45,8 +45,8 @@ details p{margin-top:8px}
 <body>
 <header><span class="brand">AVRENZA ASSIST</span><a href="#booking">Booking</a></header>
 <main>
-<h1>Perjalanan dan dokumen Anda, diantar dengan rapi</h1>
-<p>Bersama Angga Ari Avrenza, khusus wilayah Bogor.</p>
+<h1>Ada urusan yang tidak sempat dikerjakan? Saya bantu</h1>
+<p>Bersama Angga Ari Avrenza, khusus wilayah Bogor. Titip beli, antre, antar dokumen, sampai driver, mulai Rp100.000.</p>
 <img class="photo" src="foto.jpg" alt="Angga Ari Avrenza" onerror="this.remove()">
 
 <h2>Butuh bantuan apa?</h2>
@@ -80,23 +80,23 @@ details p{margin-top:8px}
 <details><summary>Etika dan privasi</summary><p>Titik temu di tempat yang aman. Isi dokumen dan percakapan selama perjalanan dijaga kerahasiaannya.</p></details>
 <p style="margin-top:28px"><a href="https://www.instagram.com/anggaariavrenza">Instagram</a> &nbsp; <a href="https://www.tiktok.com/@anggaariavrenza1">TikTok</a></p>
 </main>
-<div class="bar"><a class="btn" href="#booking" id="bar">Booking sekarang</a></div>
+<div class="bar"><a class="btn" href="#booking" id="bar">Cek harga & booking</a></div>
 <script>
 // ISI NOMOR WHATSAPP ANDA, format 628xxxxxxxxxx
 const WA = "628981527803";
 // nama, harga, durasi, tarif lembur per jam (0 = tidak ada), keterangan
 const S = [
-["Pendamping eksekutif",600000,"10 jam",60000,"Asisten berpakaian rapi untuk acara atau pertemuan: menyetir mobil Anda, mengatur jadwal, dan membawakan keperluan. Bukan jasa pengamanan."],
-["Asisten 3 jam",150000,"3 jam",40000,"Bantu keperluan harian."],
-["Asisten 8 jam",300000,"8 jam",40000,"Bantu keperluan harian seharian."],
-["Titip beli & antre",100000,"2 jam",40000,"Belanja atau antre untuk Anda. Uang belanja dibayar di muka."],
+["Titip beli & antre",100000,"2 jam",40000,"Saya belikan atau antrekan, Anda tidak perlu keluar.<br><br><b>Contoh:</b> belanja harian, titip makanan, ambil pesanan, antre loket atau toko.<br><b>Ketentuan:</b> 1 orang, barang ringan, satu area. Uang belanja ditransfer dulu, nota asli diserahkan. Tidak melayani barang terlarang."],
+["Asisten 3 jam",150000,"3 jam",40000,"Cocok untuk satu atau dua urusan singkat.<br><br><b>Contoh:</b> ambil dan antar barang, bayar tagihan, menemani belanja, foto atau cek lokasi.<br><b>Ketentuan:</b> waktu dihitung sejak mulai tugas, termasuk antre dan perjalanan antartempat."],
+["Asisten 8 jam",300000,"8 jam",40000,"Cocok untuk seharian penuh dengan beberapa urusan.<br><br><b>Contoh:</b> mengurus jadwal, antre administrasi, belanja kebutuhan, bantu persiapan acara, mendampingi pertemuan.<br><b>Ketentuan:</b> termasuk waktu istirahat makan. Daftar tugas dikirim paling lambat H-1. Tidak termasuk bersih-bersih atau angkat barang berat."],
 ["Urus RS & administrasi",150000,"3 jam",40000,"Mendampingi dan mengurus antrean, bukan tindakan medis."],
 ["Kurir dokumen",150000,"sekali antar",0,"Antar dokumen, tunggu maksimal 1,5 jam, plus bukti serah-terima."],
 ["Driver saja",200000,"8 jam",30000,"Saya mengemudikan mobil Anda."],
-["Mobil + driver",350000,"8 jam",50000,"Diantar dengan mobil saya."]];
+["Mobil + driver",350000,"8 jam",50000,"Diantar dengan mobil saya."],
+["Pendamping eksekutif",600000,"10 jam",60000,"Asisten berpakaian rapi untuk acara atau pertemuan: menyetir mobil Anda, mengatur jadwal, dan membawakan keperluan. Bukan jasa pengamanan."]];
 const T = "Belum termasuk transportasi, BBM, tol, dan parkir (sesuai struk).";
 const M = T + " Uang makan Rp50.000 (tambah Rp50.000 jika lebih dari 12 jam).";
-const X = [M, T, M, T, T, T, M, M];
+const X = [T, T, M, T, T, M, M, M];
 const $ = id => document.getElementById(id);
 const rp = x => "Rp" + Math.round(x).toLocaleString("id-ID");
 let total = 0, dp = 0;
@@ -115,7 +115,7 @@ function calc(){
   $("ex").textContent = X[$("s").value];
   total = base+extra; dp = total*0.4;
   $("sum").innerHTML = `<dt>Tarif</dt><dd>${rp(base)}</dd><dt>Tambahan jam</dt><dd>${rp(extra)}</dd><dt>Total jasa</dt><dd>${rp(total)}</dd><dt>DP 40%</dt><dd>${rp(dp)}</dd>`;
-  $("bar").textContent = "Booking, mulai " + rp(total);
+  
 }
 S.forEach((x,i)=>{
   const b=document.createElement("button");b.type="button";b.textContent=x[0];b.onclick=()=>show(i);$("chips").append(b);
